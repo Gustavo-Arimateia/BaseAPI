@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Base.API.Controllers;
 
@@ -15,4 +16,15 @@ public class StatusController : ControllerBase
       timestamp = DateTime.UtcNow
     });
   }
+
+    [Authorize]
+    [HttpGet("protegido")]
+    public IActionResult Protegido()
+    {
+        return Ok(new
+        {
+            success = true,
+            message = "Você acessou uma rota protegida com JWT."
+        });
+    }
 }
