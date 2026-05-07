@@ -1,8 +1,9 @@
-﻿using Base.Application.Interfaces.Auth;
-using Base.Application.Interfaces.Repositories;
+﻿using Base.Application.Interfaces.Repositories;
+using Base.Domain.Interfaces.Auth;
+using Base.Domain.Interfaces.Infra;
+using Base.Infrastructure.Auth;
+using Base.Infrastructure.Persistence;
 using Base.Infrastructure.Repositories;
-using Base.Infrastructure.Security.Jwt;
-using Base.Infrastructure.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -14,8 +15,14 @@ public static class InfrastructureDependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddScoped<IAuthService, AuthService>();
+        services.Configure<JwtOptions>(configuration.GetSection("Jwt"));
+
+        services.AddScoped<ISqlConnectionFactory, SqlConnectionFactory>();
+
         services.AddScoped<IUserRepository, UserRepository>();
+
+        services.AddScoped<IPasswordHasherService, PasswordHasherService>();
+
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
         return services;

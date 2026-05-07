@@ -2,7 +2,7 @@
 using Base.Domain.DTOs.Auth;
 using MediatR;
 
-namespace Base.Application.Common.Features.Auth.Login;
+namespace Base.Application.Common.Auth.Login;
 
 public sealed record LoginCommand(
     string Email,

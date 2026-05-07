@@ -16,15 +16,4 @@ public class StatusController : ControllerBase
       timestamp = DateTime.UtcNow
     });
   }
-
-    [Authorize]
-    [HttpGet("protegido")]
-    public IActionResult Protegido()
-    {
-        return Ok(new
-        {
-            success = true,
-            message = "Você acessou uma rota protegida com JWT."
-        });
-    }
 }

@@ -1,8 +1,8 @@
 ﻿using Base.Domain.Entities;
 
-namespace Base.Application.Interfaces.Auth;
+namespace Base.Domain.Interfaces.Auth;
 
 public interface IJwtTokenGenerator
 {
-    string Generate(User user, out DateTime expiresAt);
+    string Generate(Usuario user, out DateTime expiresAt);
 }

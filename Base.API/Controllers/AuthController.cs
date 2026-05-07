@@ -1,4 +1,4 @@
-﻿using Base.Application.Common.Features.Auth.Login;
+﻿using Base.Application.Common.Auth.Login;
 using Base.Domain.DTOs.Auth;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
